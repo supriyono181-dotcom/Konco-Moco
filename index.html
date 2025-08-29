@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <title>Form Simpan Data</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f5f7fa;
+      margin: 0;
+      padding: 20px;
+    }
+
+    .container {
+      max-width: 600px;
+      margin: auto;
+      background: #fff;
+      padding: 25px;
+      border-radius: 15px;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+    }
+
+    h2 {
+      text-align: center;
+      color: #2c3e50;
+      margin-bottom: 20px;
+    }
+
+    label {
+      margin-left:0px;
+	  display: block;
+      margin-top: 10px;
+      font-weight: bold;
+      color: #34495e;
+    }
+
+    input[type="text"] {
+      width: 70%;
+	  height: auto;
+      margin-left:0px;
+	  padding: 10px;
+      margin-top: 5px;
+      border: 1px solid #ccc;
+      border-radius: 8px;
+      font-size: 20px;
+    }
+
+    button {
+      margin-top: 20px;
+      width: 100%;
+      background: #3498db;
+      color: white;
+      padding: 12px;
+      font-size: 16px;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    button:hover {
+      background: #2980b9;
+    }
+
+    .result {
+      margin-top: 15px;
+      padding: 10px;
+      background: #ecf0f1;
+      border-left: 5px solid #3498db;
+      border-radius: 8px;
+      display: none;
+    }
+
+    .pdf-viewer {
+      margin-top: 30px;
+      text-align: center;
+    }
+
+    iframe {
+      width: 100%;
+      height: 500px;
+      border: none;
+      border-radius: 10px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h2>KONCO MOCO BNN EDISI 1</h2>
+    <form id="myForm">
+     <center>		
+				<tr style="background-color:lightblue"><td colspan="3"><H2>
+				<center>Nama 
+				</h2>
+				</H1></td></tr>	
+      <input type="text" id="nama" name="nama" style ="width:400px; height:50px; font-size:30px"; required>
+
+      <tr style="background-color:lightblue"><td colspan="3"><H2>
+				<center>Kelas
+				</h2>
+				</H1></td></tr>	
+      <input type="text" id="kelas" name="kelas" style ="width:50px; height:50px; font-size:30px" required>
+	  <BR><br><br></center>
+	  <center>
+	<iframe src="edisi1.pdf" width="600" height="400"></iframe>
+	 </center>
+	  
+
+		<BR><br>	 
+		<center>		
+				<tr style="background-color:lightblue"><td colspan="3"><H2>
+				<center>Petunjuk <br>
+				Jawablah pertanyaan berikut dengan menuliskan huruf a, b, c atau d pada kolom yang telah disediakan!<br>
+				</center></h2>
+				</H1></td></tr>	
+     		<td><center><textarea id ="no1" rows="5" cols="40"  name ="no1" style ="font-size:20px"></textarea></center></td>
+	  <br><br>
+      <button type="submit">Simpan Data</button>
+    </form>
+
+    <div class="result" id="resultBox"></div>
+
+    
+  </div>
+
+  <script>
+    document.getElementById("myForm").addEventListener("submit", function(e){
+      e.preventDefault();
+
+      var formData = new FormData(this);
+
+      fetch("https://script.google.com/macros/s/AKfycbwvGbeB9204JMfF8UAp8wKS01R70kNHOYMCWEmg5nchG2TCaMSx8Up8NlMS7NMbspqkNQ/exec", {
+        method: "POST",
+        body: formData
+      })
+      .then(res => res.json())
+      .then(data => {
+        let resultBox = document.getElementById("resultBox");
+        resultBox.style.display = "block";
+        resultBox.innerText = "Hasil: " + JSON.stringify(data);
+      })
+      .catch(err => alert("Error: " + err));
+    });
+  </script>
+</body>
+</html>
